@@ -87,6 +87,8 @@ type
     procedure LoadSettings;
      // Updates gMain columns' widths so that they both fit into the client area
     procedure UpdateGridColumnWidths;
+     // Ensures row height is large enough for the scaled font and the edit caret
+    procedure UpdateGridRowHeight;
      // Raises an exception if entry (constant) index is not valid
     procedure CheckEntryIndexValidity(iIndex: Integer);
      // Ensures a virtual row is available at the end of the table
@@ -166,6 +168,7 @@ begin
   // Allow pressing TAB to jump between columns.
   gMain.Options := gMain.Options + [goTabs];
   // Edwin_Searchability end.
+  UpdateGridRowHeight;
 end;
 
    //===================================================================================================================
@@ -501,6 +504,18 @@ end;
      // Update column widths
     gMain.ColWidths[IColIdx_Name]  := iwName;
     gMain.ColWidths[IColIdx_Value] := iwClient-iwName-2;
+  end;
+
+  procedure TdDKL_ConstEditor.UpdateGridRowHeight;
+  var
+    iRequiredRowHeight: Integer;
+  begin
+     // The form font is scaled at high DPI, but TStringGrid.DefaultRowHeight is not.
+     // Rows that are too short clip the in-place editor's caret, so grow them to fit the font.
+    gMain.Canvas.Font := gMain.Font;
+    iRequiredRowHeight := gMain.Canvas.TextHeight('Ag') + 6;
+    if gMain.DefaultRowHeight < iRequiredRowHeight then
+      gMain.DefaultRowHeight := iRequiredRowHeight;
   end;
 
 procedure TdDKL_ConstEditor.gMainDrawCell(Sender: TObject; ACol, ARow: Integer; Rect: TRect; State:

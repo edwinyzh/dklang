@@ -4,8 +4,8 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
   ActiveControl = gMain
   BorderIcons = [biSystemMenu, biMaximize]
   Caption = 'DKLang Constant Editor'
-  ClientHeight = 875
-  ClientWidth = 1066
+  ClientHeight = 707
+  ClientWidth = 1044
   Color = clBtnFace
   Constraints.MinHeight = 415
   Constraints.MinWidth = 831
@@ -18,13 +18,13 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
   Position = poScreenCenter
   OnCreate = FormCreate
   DesignSize = (
-    1066
-    875)
+    1044
+    707)
   PixelsPerInch = 130
   TextHeight = 19
   object lCount: TLabel
     Left = 11
-    Top = 838
+    Top = 670
     Width = 63
     Height = 19
     Margins.Left = 4
@@ -36,7 +36,7 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
   end
   object lDeleteHint: TLabel
     Left = 11
-    Top = 783
+    Top = 615
     Width = 306
     Height = 19
     Margins.Left = 4
@@ -56,8 +56,8 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
   object gMain: TStringGrid
     Left = 12
     Top = 38
-    Width = 1045
-    Height = 737
+    Width = 1023
+    Height = 569
     Margins.Left = 4
     Margins.Top = 4
     Margins.Right = 4
@@ -79,8 +79,8 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
       284)
   end
   object bOK: TButton
-    Left = 506
-    Top = 832
+    Left = 484
+    Top = 664
     Width = 104
     Height = 32
     Margins.Left = 4
@@ -92,10 +92,12 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
     Default = True
     TabOrder = 2
     OnClick = bOKClick
+    ExplicitLeft = 506
+    ExplicitTop = 832
   end
   object bCancel: TButton
-    Left = 617
-    Top = 832
+    Left = 595
+    Top = 664
     Width = 104
     Height = 32
     Margins.Left = 4
@@ -107,10 +109,12 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
     Caption = '&Cancel'
     ModalResult = 2
     TabOrder = 3
+    ExplicitLeft = 617
+    ExplicitTop = 832
   end
   object bLoad: TButton
-    Left = 839
-    Top = 832
+    Left = 817
+    Top = 664
     Width = 103
     Height = 32
     Margins.Left = 4
@@ -121,10 +125,12 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
     Caption = '&Load...'
     TabOrder = 5
     OnClick = bLoadClick
+    ExplicitLeft = 839
+    ExplicitTop = 832
   end
   object bSave: TButton
-    Left = 949
-    Top = 832
+    Left = 927
+    Top = 664
     Width = 104
     Height = 32
     Margins.Left = 4
@@ -135,11 +141,13 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
     Caption = '&Save...'
     TabOrder = 6
     OnClick = bSaveClick
+    ExplicitLeft = 949
+    ExplicitTop = 832
   end
   object cbSaveToLangSource: TCheckBox
     Left = 11
-    Top = 805
-    Width = 1039
+    Top = 637
+    Width = 1017
     Height = 23
     Margins.Left = 4
     Margins.Top = 4
@@ -150,10 +158,12 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
       '&Also save the constants into the project language source file (' +
       '*.dklang)'
     TabOrder = 1
+    ExplicitTop = 805
+    ExplicitWidth = 1039
   end
   object bErase: TButton
-    Left = 728
-    Top = 832
+    Left = 706
+    Top = 664
     Width = 104
     Height = 32
     Margins.Left = 4
@@ -164,6 +174,8 @@ object dDKL_ConstEditor: TdDKL_ConstEditor
     Caption = '&Erase'
     TabOrder = 4
     OnClick = bEraseClick
+    ExplicitLeft = 728
+    ExplicitTop = 832
   end
   object edtSearch: TEdit
     Left = 11

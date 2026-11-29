@@ -5,7 +5,7 @@ package dcldklang180_XE4;
 {$ALIGN 8}
 {$ASSERTIONS ON}
 {$BOOLEVAL OFF}
-{$DEBUGINFO OFF}
+{$DEBUGINFO ON}
 {$EXTENDEDSYNTAX ON}
 {$IMPORTEDDATA ON}
 {$IOCHECKS ON}
@@ -28,7 +28,6 @@ package dcldklang180_XE4;
 {$DESCRIPTION 'DKLang Localization Package - IDE Tools'}
 {$DESIGNONLY}
 {$IMPLICITBUILD ON}
-
 
 requires
   designide,
